@@ -8,6 +8,7 @@ const button = form.querySelector('button');
 
 async function openTrainer(key) {
   const html = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes(payload.iv)}, key, bytes(payload.data));
+  if (document.readyState === 'loading') await new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
   document.open();
   document.write(new TextDecoder().decode(html));
   document.close();
